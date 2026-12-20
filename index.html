@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AUTORIA — премиальный подбор автомобилей, проверка каждого авто и помощь с кредитом.">
+  <meta name="theme-color" content="#08090b">
+  <title>AUTORIA — найди своё авто</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24">
+      <path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="m20 20-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-key" viewBox="0 0 24 24">
+      <circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="m11 12 9-9m-4 4 3 3m-6 0 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+  <div class="cursor-glow" data-cursor-glow aria-hidden="true"></div>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="AUTORIA — на главную">
+        <span class="logo-mark">A</span>
+        <span>AUTORIA</span>
+      </a>
+      <nav class="main-nav" id="main-nav" data-nav aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#process">Как мы работаем</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#faq">FAQ</a>
+        <button class="button button-accent nav-cta" type="button" data-open-application>Оставить заявку</button>
+      </nav>
+      <div class="header-actions">
+        <button class="button button-accent button-small magnetic" type="button" data-open-application>
+          Подобрать авто
+          <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav" data-menu-toggle>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">Премиальный подбор автомобилей</p>
+          <h1 class="hero-title">
+            <span class="title-line reveal">Найди авто.</span>
+            <span class="title-line accent reveal reveal-delay-1">Почувствуй драйв.</span>
+          </h1>
+          <p class="hero-lead reveal reveal-delay-2">Подбираем автомобили, которые объединяют характер, технологичность и безупречное состояние. Без случайного выбора.</p>
+          <div class="hero-actions reveal reveal-delay-2">
+            <a class="button button-accent button-large magnetic" href="#catalog">
+              Смотреть каталог
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+            <a class="button button-ghost button-large" href="#calculator">Рассчитать кредит</a>
+          </div>
+          <div class="hero-stats reveal reveal-delay-2">
+            <div>
+              <strong data-counter="120" data-suffix="+">120+</strong>
+              <span>авто в наличии</span>
+            </div>
+            <div>
+              <strong data-counter="152">152</strong>
+              <span>проверок каждого авто</span>
+            </div>
+            <div>
+              <strong data-counter="24" data-suffix="/7">24/7</strong>
+              <span>поддержка клиентов</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual reveal reveal-delay-1" data-parallax>
+          <div class="hero-car-card tilt">
+            <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Mercedes-AMG GT на дороге" fetchpriority="high">
+            <div class="car-card-top"><span class="status-dot"></span> В наличии</div>
+            <div class="hero-car-info">
+              <div>
+                <p>Mercedes-AMG GT</p>
+                <span>2023 · 4.0 л · 585 л.с.</span>
+              </div>
+              <strong>16 900 000 ₽</strong>
+            </div>
+          </div>
+          <div class="floating-chip chip-one">
+            <span class="chip-icon"><svg class="icon" aria-hidden="true"><use href="#icon-bolt"/></svg></span>
+            <div><strong>0–100 км/ч</strong><span>2.9 секунды</span></div>
+          </div>
+          <div class="floating-chip chip-two">
+            <span class="rating">4.9</span>
+            <div><strong>Оценка клиентов</strong><span>127 отзывов</span></div>
+          </div>
+          <div class="hero-badge" aria-hidden="true">
+            <svg class="rotating-badge" viewBox="0 0 120 120">
+              <defs>
+                <path id="badge-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/>
+              </defs>
+              <text><textPath href="#badge-circle">AUTORIA • DRIVE • AUTORIA • DRIVE • </textPath></text>
+            </svg>
+            <span class="badge-center"><svg class="icon"><use href="#icon-arrow-up"/></svg></span>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#catalog"><span></span>Листайте вниз</a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>PORSCHE</span><span>LAMBORGHINI</span><span>MCLAREN</span><span>BMW</span><span>TESLA</span><span>FORD</span><span>MERCEDES-BENZ</span>
+        </div>
+        <div class="marquee-group">
+          <span>PORSCHE</span><span>LAMBORGHINI</span><span>MCLAREN</span><span>BMW</span><span>TESLA</span><span>FORD</span><span>MERCEDES-BENZ</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section catalog" id="catalog">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Коллекция AUTORIA</p>
+            <h2>Авто, которые<br>хочется водить</h2>
+          </div>
+          <p>Каждый автомобиль выбран вручную и готов к новому владельцу. Фильтруйте коллекцию по характеру.</p>
+        </div>
+        <div class="filters reveal" role="group" aria-label="Фильтр автомобилей">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button class="filter" type="button" data-filter="coupe" aria-pressed="false">Купе</button>
+          <button class="filter" type="button" data-filter="sedan" aria-pressed="false">Седан</button>
+          <button class="filter" type="button" data-filter="suv" aria-pressed="false">SUV</button>
+          <button class="filter" type="button" data-filter="electric" aria-pressed="false">Электро</button>
+        </div>
+        <div class="car-grid" data-car-grid>
+          <article class="car-card reveal" data-category="sedan">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Porsche Panamera 4" loading="lazy">
+              <span class="car-tag">Хит</span>
+              <button class="favorite" type="button" aria-label="Добавить Porsche Panamera 4 в избранное" aria-pressed="false" data-favorite>
+                <svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg>
+              </button>
+            </div>
+            <div class="car-content">
+              <div class="car-meta"><span>Седан</span><span>2022</span></div>
+              <h3>Porsche Panamera 4</h3>
+              <div class="car-specs"><span>3.0 л</span><span>440 л.с.</span><span>AWD</span></div>
+              <div class="car-footer">
+                <strong>16 900 000 ₽</strong>
+                <button class="round-button" type="button" aria-label="Выбрать Porsche Panamera 4" data-select-car="Porsche Panamera 4"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal reveal-delay-1" data-category="coupe">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Lamborghini Huracan" loading="lazy">
+              <span class="car-tag">Новое</span>
+              <button class="favorite" type="button" aria-label="Добавить Lamborghini Huracan в избранное" aria-pressed="false" data-favorite>
+                <svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg>
+              </button>
+            </div>
+            <div class="car-content">
+              <div class="car-meta"><span>Купе</span><span>2023</span></div>
+              <h3>Lamborghini Huracan</h3>
+              <div class="car-specs"><span>5.2 л</span><span>640 л.с.</span><span>AWD</span></div>
+              <div class="car-footer">
+                <strong>32 900 000 ₽</strong>
+                <button class="round-button" type="button" aria-label="Выбрать Lamborghini Huracan" data-select-car="Lamborghini Huracan"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal reveal-delay-2" data-category="coupe">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="McLaren 720S" loading="lazy">
+              <span class="car-tag">Limited</span>
+              <button class="favorite" type="button" aria-label="Добавить McLaren 720S в избранное" aria-pressed="false" data-favorite>
+                <svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg>
+              </button>
+            </div>
+            <div class="car-content">
+              <div class="car-meta"><span>Купе</span><span>2023</span></div>
+              <h3>McLaren 720S</h3>
+              <div class="car-specs"><span>4.0 л</span><span>720 л.с.</span><span>RWD</span></div>
+              <div class="car-footer">
+                <strong>28 500 000 ₽</strong>
+                <button class="round-button" type="button" aria-label="Выбрать McLaren 720S" data-select-car="McLaren 720S"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal" data-category="sedan">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="BMW M5 Competition" loading="lazy">
+              <button class="favorite" type="button" aria-label="Добавить BMW M5 Competition в избранное" aria-pressed="false" data-favorite>
+                <svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg>
+              </button>
+            </div>
+            <div class="car-content">
+              <div class="car-meta"><span>Седан</span><span>2022</span></div>
+              <h3>BMW M5 Competition</h3>
+              <div class="car-specs"><span>4.4 л</span><span>625 л.с.</span><span>AWD</span></div>
+              <div class="car-footer">
+                <strong>15 800 000 ₽</strong>
+                <button class="round-button" type="button" aria-label="Выбрать BMW M5 Competition" data-select-car="BMW M5 Competition"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal reveal-delay-1" data-category="electric">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Tesla Model 3" loading="lazy">
+              <span class="car-tag">Электро</span>
+              <button class="favorite" type="button" aria-label="Добавить Tesla Model 3 в избранное" aria-pressed="false" data-favorite>
+                <svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg>
+              </button>
+            </div>
+            <div class="car-content">
+              <div class="car-meta"><span>Электро</span><span>2024</span></div>
+              <h3>Tesla Model 3</h3>
+              <div class="car-specs"><span>60 кВт·ч</span><span>423 л.с.</span><span>AWD</span></div>
+              <div class="car-footer">
+                <strong>6 900 000 ₽</strong>
+                <button class="round-button" type="button" aria-label="Выбрать Tesla Model 3" data-select-car="Tesla Model 3"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal reveal-delay-2" data-category="suv">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Ford Expedition" loading="lazy">
+              <span class="car-tag">Семейный</span>
+              <button class="favorite" type="button" aria-label="Добавить Ford Expedition в избранное" aria-pressed="false" data-favorite>
+                <svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg>
+              </button>
+            </div>
+            <div class="car-content">
+              <div class="car-meta"><span>SUV</span><span>2023</span></div>
+              <h3>Ford Expedition</h3>
+              <div class="car-specs"><span>3.5 л</span><span>375 л.с.</span><span>AWD</span></div>
+              <div class="car-footer">
+                <strong>8 900 000 ₽</strong>
+                <button class="round-button" type="button" aria-label="Выбрать Ford Expedition" data-select-car="Ford Expedition"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="empty-state" data-empty-state hidden>В этой категории пока нет автомобилей.</p>
+      </div>
+    </section>
+
+    <section class="section process" id="process">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Как мы работаем</p>
+            <h2>От мечты<br>до первого километра</h2>
+          </div>
+          <p>Три понятных шага и личный менеджер на каждом этапе. Вы контролируете процесс, мы берём на себя детали.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <span class="step-number">01</span>
+            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg></span>
+            <h3>Подбор</h3>
+            <p>Расскажите о бюджете и предпочтениях. Подберём автомобили под ваш стиль и задачи.</p>
+          </article>
+          <article class="step-card reveal reveal-delay-1">
+            <span class="step-number">02</span>
+            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg></span>
+            <h3>Проверка</h3>
+            <p>Диагностика, история и юридическая чистота. Показываем всё прозрачно, без сюрпризов.</p>
+          </article>
+          <article class="step-card reveal reveal-delay-2">
+            <span class="step-number">03</span>
+            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-key"/></svg></span>
+            <h3>Сделка</h3>
+            <p>Помогаем с кредитом, страховкой и постановкой на учёт. Вы уезжаете за рулём своего авто.</p>
+          </article>
+        </div>
+        <div class="promise-banner reveal">
+          <div>
+            <p class="eyebrow">Гарантия AUTORIA</p>
+            <h3>Каждый автомобиль проходит 152 пункта проверки</h3>
+          </div>
+          <div class="promise-score"><strong data-counter="152">152</strong><span>проверок</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section calculator-section" id="calculator">
+      <div class="container calculator-layout">
+        <div class="calculator-copy reveal">
+          <p class="eyebrow">Кредитный калькулятор</p>
+          <h2>Рассчитайте<br>свой платёж</h2>
+          <p>Двигайте ползунки и найдите комфортный ежемесячный платёж. Без скрытых условий и сложных формул.</p>
+          <ul class="check-list">
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Предварительный расчёт за секунды</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Помощь с одобрением кредита</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Индивидуальные условия банков-партнёров</li>
+          </ul>
+        </div>
+        <div class="calculator-card reveal reveal-delay-1 tilt">
+          <form data-loan-form>
+            <div class="range-field">
+              <div class="range-label"><label for="budget">Стоимость авто</label><output for="budget" data-budget-output>8 000 000 ₽</output></div>
+              <input type="range" id="budget" min="1000000" max="20000000" step="500000" value="8000000" data-budget>
+            </div>
+            <div class="range-field">
+              <div class="range-label"><label for="down-payment">Первый взнос</label><output for="down-payment" data-down-output>20% · 1 600 000 ₽</output></div>
+              <input type="range" id="down-payment" min="0" max="50" step="5" value="20" data-down-payment>
+            </div>
+            <div class="range-field">
+              <label for="loan-term">Срок кредита</label>
+              <select id="loan-term" data-loan-term>
+                <option value="12">12 месяцев</option>
+                <option value="24">24 месяца</option>
+                <option value="36" selected>36 месяцев</option>
+                <option value="48">48 месяцев</option>
+                <option value="60">60 месяцев</option>
+              </select>
+            </div>
+            <div class="rate-row"><span>Ставка партнёра</span><strong>12% годовых</strong></div>
+            <div class="loan-result" aria-live="polite">
+              <span>Ежемесячный платёж</span>
+              <strong data-monthly>0 ₽</strong>
+              <small data-overpay>Переплата: 0 ₽</small>
+            </div>
+            <button class="button button-accent button-full" type="submit">Получить предложение<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <p class="calculator-note">Предварительный расчёт, не является публичной офертой.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq-layout">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">FAQ</p>
+            <h2>Вопросы —<br>ответы</h2>
+          </div>
+          <p>Не нашли ответ? Напишите нам, и личный менеджер поможет разобраться.</p>
+        </div>
+        <div class="faq-list reveal reveal-delay-1">
+          <details class="faq-item" open>
+            <summary>Как вы подбираете автомобили?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Изучаем ваш бюджет, стиль вождения и задачи. После этого предлагаем несколько вариантов и помогаем сравнить их по состоянию, истории и общей стоимости владения.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли купить автомобиль в кредит?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Да. Мы работаем с банками-партнёрами и помогаем собрать документы. Предварительный платёж можно рассчитать в нашем калькуляторе.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Что входит в проверку автомобиля?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>152 проверки: техническое состояние, кузов, электроника, сервисная история, пробег и юридическая чистота. Перед сделкой вы получаете полный отчёт.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли обменять текущий автомобиль?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Да, организуем оценку вашего текущего автомобиля. Стоимость авто учтём в сумме сделки или первом взносе.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-orbit cta-orbit-one" aria-hidden="true"></div>
+          <div class="cta-orbit cta-orbit-two" aria-hidden="true"></div>
+          <p class="eyebrow">Ваш следующий авто ждёт</p>
+          <h2>Готовы за руль?</h2>
+          <p>Оставьте заявку — подберём автомобиль и рассчитаем условия под вас.</p>
+          <button class="button button-dark button-large magnetic" type="button" data-open-application>Подобрать автомобиль<svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="logo" href="#top" aria-label="AUTORIA — на главную"><span class="logo-mark">A</span><span>AUTORIA</span></a>
+      <div class="footer-links"><a href="#catalog">Каталог</a><a href="#calculator">Калькулятор</a><a href="mailto:hello@autoria.ru">hello@autoria.ru</a></div>
+      <p>© <span data-year>2026</span> AUTORIA. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <dialog class="application-dialog" data-application-dialog aria-label="Заявка на подбор">
+    <div class="dialog-inner">
+      <button class="dialog-close" type="button" aria-label="Закрыть окно" data-close-dialog><span></span><span></span></button>
+      <div data-dialog-form-wrap>
+        <p class="eyebrow">Заявка на подбор</p>
+        <h2 id="application-title">Давайте знакомиться</h2>
+        <p class="dialog-lead">Оставьте контакты — менеджер свяжется с вами и ответит на вопросы.</p>
+        <form data-application-form>
+          <label>Ваше имя<input type="text" name="name" placeholder="Как к вам обращаться?" autocomplete="name" required></label>
+          <label>Телефон<input type="tel" name="phone" placeholder="+7 (999) 123-45-67" autocomplete="tel" minlength="10" required></label>
+          <label>Автомобиль
+            <select name="car" data-application-car>
+              <option value="">Пока не выбрал(а)</option>
+              <option value="Porsche Panamera 4">Porsche Panamera 4</option>
+              <option value="Lamborghini Huracan">Lamborghini Huracan</option>
+              <option value="McLaren 720S">McLaren 720S</option>
+              <option value="BMW M5 Competition">BMW M5 Competition</option>
+              <option value="Tesla Model 3">Tesla Model 3</option>
+              <option value="Ford Expedition">Ford Expedition</option>
+            </select>
+          </label>
+          <button class="button button-accent button-full" type="submit">Отправить заявку<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности.</p>
+        </form>
+      </div>
+      <div class="dialog-success" data-dialog-success hidden>
+        <span class="success-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span>
+        <h2>Заявка отправлена</h2>
+        <p>Менеджер AUTORIA свяжется с вами в ближайшее время.</p>
+        <button class="button button-accent" type="button" data-close-dialog>Отлично</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+  <script src="script.js"></script>
+</body>
+</html>
